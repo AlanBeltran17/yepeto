@@ -1,0 +1,6 @@
+package com.yepeto.solicitud;
+
+public enum EstadoTrabajo {
+    RECIBIDA, EN_REVISION, COTIZADA, ACEPTADA, EN_FABRICACION,
+    TERMINADA, EN_INSTALACION, ENTREGADA, RECHAZADA, CANCELADA
+}

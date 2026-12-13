@@ -37,7 +37,10 @@ onMounted(async () => {
         <li><b>Materiales:</b> {{ producto.materiales }}</li>
         <li><b>Precio referencial:</b> {{ producto.precioReferencial }} Bs</li>
       </ul>
-      <button class="btn" disabled>Solicitar cotización (próximamente)</button>
+      <RouterLink class="btn"
+        :to="{ name: 'solicitud', query: { productoId: producto.id } }">
+        Solicitar cotización
+      </RouterLink>
     </div>
   </section>
 </template>
@@ -48,6 +51,7 @@ onMounted(async () => {
         display: flex; align-items: center; justify-content: center; color: #888; }
 .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .btn { padding: .6rem 1rem; background: #5b3a1e; color: #fff; border: 0; border-radius: 4px; }
+.btn {display: inline-block; text-decoration: none;}
 .btn:disabled { opacity: .6; }
 .error { color: #b00020; }
 @media (max-width: 700px) { .detalle { grid-template-columns: 1fr; } }
