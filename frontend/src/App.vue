@@ -22,6 +22,11 @@ function salir() {
     <div class="sesion">
       <template v-if="auth.logueado">
         <RouterLink :to="auth.inicio">Panel</RouterLink>
+        <template v-if="auth.usuario?.rol === 'ADMINISTRADOR'">
+          <RouterLink to="/taller">Taller</RouterLink>
+          <RouterLink to="/instalaciones">Instalaciones</RouterLink>
+          <RouterLink to="/admin/trabajadores">Trabajadores</RouterLink>
+        </template>
         <span>{{ auth.usuario?.nombre }}</span>
         <button @click="salir">Cerrar sesión</button>
       </template>

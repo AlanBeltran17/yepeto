@@ -9,6 +9,7 @@ import BandejaView from '../views/panel/BandejaView.vue'
 import SolicitudDetalleView from '../views/panel/SolicitudDetalleView.vue'
 import TallerView from '../views/panel/TallerView.vue'
 import InstalacionesView from '../views/panel/InstalacionesView.vue'
+import TrabajadoresView from '../views/admin/TrabajadoresView.vue'
 
 const COMERCIAL = ['ADMINISTRADOR', 'COMERCIALIZACION']
 const TALLER = ['ADMINISTRADOR', 'FABRICACION']
@@ -30,6 +31,8 @@ const router = createRouter({
       meta: { requiereAuth: true, roles: TALLER } },
     { path: '/instalaciones', name: 'instalaciones', component: InstalacionesView,
       meta: { requiereAuth: true, roles: INSTALADORES } },
+    { path: '/admin/trabajadores', name: 'trabajadores', component: TrabajadoresView,
+      meta: { requiereAuth: true, roles: ['ADMINISTRADOR'] } },
   ],
 })
 

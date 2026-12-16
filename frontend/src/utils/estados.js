@@ -18,3 +18,10 @@ export const ETIQUETAS = {
 
 // Estados que comercialización puede asignar manualmente
 export const ESTADOS_PANEL = ['EN_REVISION', 'ACEPTADA', 'RECHAZADA', 'CANCELADA', 'ENTREGADA']
+
+export const ETIQUETAS_ROL = {
+  ADMINISTRADOR: 'Administrador',
+  COMERCIALIZACION: 'Comercialización',
+  FABRICACION: 'Fabricación',
+  INSTALACION: 'Instalación',
+}
