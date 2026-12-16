@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue'
 import api from '../../services/api'
+import { fotoUrl } from '../../utils/fotos'
 
 const productos = ref([])
 const categorias = ref([])
@@ -60,7 +61,7 @@ watch([categoriaId, busqueda], cargarProductos)
   <div class="grid">
     <article v-for="p in productos" :key="p.id" class="card">
       <div class="foto">
-        <img :src="p.fotoPrincipal" :alt="p.nombre"
+        <img :src="fotoUrl(p.fotoPrincipal)" :alt="p.nombre"
              @error="(e) => (e.target.style.display = 'none')" />
         <span>Sin foto</span>
       </div>

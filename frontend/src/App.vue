@@ -1,9 +1,12 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import { useAuthStore } from './stores/auth'
+import { computed } from 'vue'
 
 const auth = useAuthStore()
 const router = useRouter()
+const puedeCatalogo = computed(() =>
+  ['ADMINISTRADOR', 'COMERCIALIZACION'].includes(auth.usuario?.rol))
 
 function salir() {
   auth.logout()
@@ -21,6 +24,7 @@ function salir() {
     </nav>
     <div class="sesion">
       <template v-if="auth.logueado">
+        <RouterLink v-if="puedeCatalogo" to="/panel/catalogo">Gestión catálogo</RouterLink>
         <RouterLink :to="auth.inicio">Panel</RouterLink>
         <template v-if="auth.usuario?.rol === 'ADMINISTRADOR'">
           <RouterLink to="/taller">Taller</RouterLink>

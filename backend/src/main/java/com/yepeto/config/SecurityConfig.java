@@ -56,6 +56,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/fabricacion/**").hasAnyRole("ADMINISTRADOR", "FABRICACION")
                 .requestMatchers("/api/instalacion/**").hasAnyRole("ADMINISTRADOR", "INSTALACION")
                 .requestMatchers("/api/admin/**").hasRole("ADMINISTRADOR")
+                .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
                 .anyRequest().authenticated())
             // 401 sin cabecera WWW-Authenticate: evita el cuadro de login del navegador
             .httpBasic(basic -> basic.authenticationEntryPoint(

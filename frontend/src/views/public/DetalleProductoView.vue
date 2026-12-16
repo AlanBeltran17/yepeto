@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import api from '../../services/api'
+import { fotoUrl } from '../../utils/fotos'
 
 const props = defineProps({ id: String })
 const producto = ref(null)
@@ -22,7 +23,7 @@ onMounted(async () => {
 
   <section v-if="producto" class="detalle">
     <div class="foto">
-      <img :src="producto.fotoPrincipal" :alt="producto.nombre"
+      <img :src="fotoUrl(producto.fotoPrincipal)" :alt="producto.nombre"
            @error="(e) => (e.target.style.display = 'none')" />
       <span>Sin foto</span>
     </div>

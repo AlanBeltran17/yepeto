@@ -16,4 +16,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
     @EntityGraph(attributePaths = {"categoria", "fotos"})
     Optional<Producto> findByIdAndDisponibleTrue(Long id);
+
+    @EntityGraph(attributePaths = {"categoria", "fotos"})
+    List<Producto> findAllByOrderByNombreAsc();
 }
