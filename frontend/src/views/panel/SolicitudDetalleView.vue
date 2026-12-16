@@ -11,6 +11,8 @@ const msg = ref('')
 const cot = reactive({ monto: null, materialesDefinidos: '', fechaEstimadaEntrega: '' })
 const cambio = reactive({ estado: '', observacion: '', requiereInstalacion: false })
 
+const CONCLUIDOS = ['ENTREGADA', 'RECHAZADA', 'CANCELADA']
+
 function fmt(f) {
   return new Date(f).toLocaleString('es-BO')
 }
@@ -111,7 +113,7 @@ onMounted(cargar)
       </table>
       <p v-else>Aún no hay cotizaciones.</p>
 
-      <form @submit.prevent="cotizar" class="fila">
+      <form v-if="!CONCLUIDOS.includes(s.estado)" @submit.prevent="cotizar" class="fila">
         <label>Monto final (Bs) *
           <input v-model.number="cot.monto" type="number" min="1" step="0.01" required /></label>
         <label>Fecha estimada de entrega
@@ -122,7 +124,7 @@ onMounted(cargar)
       </form>
     </section>
 
-    <section class="caja">
+    <section v-if="!CONCLUIDOS.includes(s.estado)" class="caja">
       <h3>Cambiar estado</h3>
       <form @submit.prevent="cambiarEstado" class="fila">
         <label>Nuevo estado

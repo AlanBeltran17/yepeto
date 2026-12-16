@@ -41,11 +41,15 @@ public class SolicitudService {
                     "Describe el mueble que necesitas");
         }
 
-        Cliente cliente = new Cliente();
-        cliente.setNombre(req.nombre().trim());
-        cliente.setTelefono(req.telefono().trim());
-        cliente.setCorreo(req.correo());
-        cliente.setDireccion(req.direccion());
+        String telefono = req.telefono().trim();
+        Cliente cliente = clienteRepository.findFirstByTelefonoOrderByIdAsc(telefono)
+                .orElseGet(Cliente::new);
+        if (cliente.getId() == null) {
+            cliente.setNombre(req.nombre().trim());
+            cliente.setTelefono(telefono);
+        }
+        if (vacio(cliente.getCorreo())) cliente.setCorreo(req.correo());
+        if (vacio(cliente.getDireccion())) cliente.setDireccion(req.direccion());
         clienteRepository.save(cliente);
 
         Solicitud s = new Solicitud();
@@ -71,6 +75,10 @@ public class SolicitudService {
         historialRepository.save(h);
 
         return new SolicitudCreadaResponse(s.getCodigo(), s.getEstado());
+    }
+
+    private static boolean vacio(String s) {
+        return s == null || s.isBlank();
     }
 
     @Transactional(readOnly = true)

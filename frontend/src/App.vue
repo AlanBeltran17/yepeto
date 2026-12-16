@@ -25,6 +25,8 @@ function salir() {
     <div class="sesion">
       <template v-if="auth.logueado">
         <RouterLink v-if="puedeCatalogo" to="/panel/catalogo">Gestión catálogo</RouterLink>
+        <RouterLink v-if="puedeCatalogo" to="/panel/clientes">Clientes</RouterLink>
+        <RouterLink v-if="puedeCatalogo" to="/panel/historial">Historial</RouterLink>
         <RouterLink :to="auth.inicio">Panel</RouterLink>
         <template v-if="auth.usuario?.rol === 'ADMINISTRADOR'">
           <RouterLink to="/taller">Taller</RouterLink>
